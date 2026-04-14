@@ -1,0 +1,214 @@
+﻿<Window x:Class="Laba10Shakal.StartupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Laba10Shakal"
+        mc:Ignorable="d"
+        Title="StartupWindow" Height="450" Width="800">
+    <Grid>
+        <!-- Панель входа -->
+        <Grid x:Name="LoginPanel" Visibility="Visible">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="80"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Заголовок -->
+            <StackPanel Grid.Row="0" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="🔐 Авторизация" 
+                          FontSize="28" 
+                          FontWeight="Bold"
+                          Foreground="#2C3E50"
+                          HorizontalAlignment="Center"/>
+                <TextBlock Text="Войдите в систему" 
+                          FontSize="14"
+                          Foreground="#7F8C8D"
+                          HorizontalAlignment="Center"
+                          Margin="0,5,0,0"/>
+            </StackPanel>
+
+            <!-- Форма входа -->
+            <StackPanel Grid.Row="1" Margin="40,20,40,20">
+                <TextBlock Text="Email" 
+                          FontSize="12" 
+                          Foreground="#34495E"
+                          Margin="0,0,0,5"/>
+                <TextBox x:Name="LoginEmailBox" 
+                        Height="40"
+                        FontSize="14"
+                        Padding="10,0,0,0"
+                        BorderBrush="#BDC3C7"
+                        BorderThickness="1"
+                        Margin="0,0,0,20">
+                    <TextBox.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="5"/>
+                        </Style>
+                    </TextBox.Resources>
+                </TextBox>
+
+                <TextBlock Text="Пароль" 
+                          FontSize="12" 
+                          Foreground="#34495E"
+                          Margin="0,0,0,5"/>
+                <PasswordBox x:Name="LoginPasswordBox" 
+                            Height="40"
+                            FontSize="14"
+                            Padding="10,0,0,0"
+                            BorderBrush="#BDC3C7"
+                            BorderThickness="1"
+                            Margin="0,0,0,15">
+                    <PasswordBox.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="5"/>
+                        </Style>
+                    </PasswordBox.Resources>
+                </PasswordBox>
+
+                <Button Content="Забыли пароль?" 
+                       Background="Transparent"
+                       BorderThickness="0"
+                       Foreground="#3498DB"
+                       Cursor="Hand"
+                       HorizontalAlignment="Right"
+                       FontSize="12"
+                       Click="ForgotPassword_Click"
+                       Margin="0,0,0,20"/>
+
+                <Button x:Name="LoginButton" 
+                       Content="Войти" 
+                       Height="45"
+                       FontSize="16"
+                       FontWeight="Bold"
+                       Background="#3498DB"
+                       Foreground="White"
+                       BorderThickness="0"
+                       Cursor="Hand"
+                       Click="LoginButton_Click"
+                       Margin="0,0,0,15">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="5"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                    <TextBlock Text="Нет аккаунта?" 
+                              Foreground="#7F8C8D"
+                              FontSize="13"/>
+                    <TextBlock Text=" Создать" 
+                              Foreground="#3498DB"
+                              FontSize="13"
+                              FontWeight="Bold"
+                              Cursor="Hand"
+                              MouseDown="SwitchToRegister_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <!-- Панель регистрации -->
+        <Grid x:Name="RegisterPanel" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="70"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Заголовок -->
+            <StackPanel Grid.Row="0" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="📝 Регистрация" 
+                          FontSize="28" 
+                          FontWeight="Bold"
+                          Foreground="#2C3E50"
+                          HorizontalAlignment="Center"/>
+                <TextBlock Text="Создайте новый аккаунт" 
+                          FontSize="14"
+                          Foreground="#7F8C8D"
+                          HorizontalAlignment="Center"
+                          Margin="0,5,0,0"/>
+            </StackPanel>
+
+            <!-- Форма регистрации -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="30,10,30,10">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Левая колонка -->
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Имя" FontSize="11" Foreground="#34495E" Margin="0,0,0,3"/>
+                            <TextBox x:Name="RegFirstNameBox" Height="35" FontSize="13" Padding="8,0,0,0" 
+                                    BorderBrush="#BDC3C7" BorderThickness="1" Margin="0,0,0,12"/>
+
+                            <TextBlock Text="Дата рождения" FontSize="11" Foreground="#34495E" Margin="0,0,0,3"/>
+                            <DatePicker x:Name="RegBirthDatePicker" Height="35" FontSize="13" 
+                                       BorderBrush="#BDC3C7" BorderThickness="1" Margin="0,0,0,12"/>
+
+                            <TextBlock Text="Email" FontSize="11" Foreground="#34495E" Margin="0,0,0,3"/>
+                            <TextBox x:Name="RegEmailBox" Height="35" FontSize="13" Padding="8,0,0,0" 
+                                    BorderBrush="#BDC3C7" BorderThickness="1" Margin="0,0,0,12"/>
+
+                            <TextBlock Text="Пароль" FontSize="11" Foreground="#34495E" Margin="0,0,0,3"/>
+                            <PasswordBox x:Name="RegPasswordBox" Height="35" FontSize="13" 
+                                        BorderBrush="#BDC3C7" BorderThickness="1" Margin="0,0,0,12"/>
+
+                            <TextBlock Text="Телефон" FontSize="11" Foreground="#34495E" Margin="0,0,0,3"/>
+                            <TextBox x:Name="RegPhoneBox" Height="35" FontSize="13" Padding="8,0,0,0" 
+                                    BorderBrush="#BDC3C7" BorderThickness="1" Margin="0,0,0,12"/>
+                        </StackPanel>
+
+                        <!-- Правая колонка -->
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Фамилия" FontSize="11" Foreground="#34495E" Margin="0,0,0,3"/>
+                            <TextBox x:Name="RegLastNameBox" Height="35" FontSize="13" Padding="8,0,0,0" 
+                                    BorderBrush="#BDC3C7" BorderThickness="1" Margin="0,0,0,12"/>
+
+                            <TextBlock Text="Кафедра" FontSize="11" Foreground="#34495E" Margin="0,0,0,3"/>
+                            <TextBox x:Name="RegDeptBox" Height="35" FontSize="13" Padding="8,0,0,0" 
+                                    BorderBrush="#BDC3C7" BorderThickness="1" Margin="0,0,0,12"/>
+
+                            <TextBlock Text="Уч. степень" FontSize="11" Foreground="#34495E" Margin="0,0,0,3"/>
+                            <TextBox x:Name="RegDegreeBox" Height="35" FontSize="13" Padding="8,0,0,0" 
+                                    BorderBrush="#BDC3C7" BorderThickness="1" Margin="0,0,0,12"/>
+
+                            <TextBlock Text="Дата начала работы" FontSize="11" Foreground="#34495E" Margin="0,0,0,3"/>
+                            <DatePicker x:Name="RegStartDatePicker" Height="35" FontSize="13" 
+                                       BorderBrush="#BDC3C7" BorderThickness="1" Margin="0,0,0,12"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Button x:Name="RegisterButton" 
+                           Content="Зарегистрироваться" 
+                           Height="45"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Background="#2ECC71"
+                           Foreground="White"
+                           BorderThickness="0"
+                           Cursor="Hand"
+                           Click="RegisterButton_Click"
+                           Margin="0,15,0,10"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,10">
+                        <TextBlock Text="Уже есть аккаунт?" 
+                                  Foreground="#7F8C8D"
+                                  FontSize="13"/>
+                        <TextBlock Text=" Войти" 
+                                  Foreground="#3498DB"
+                                  FontSize="13"
+                                  FontWeight="Bold"
+                                  Cursor="Hand"
+                                  MouseDown="SwitchToLogin_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>
